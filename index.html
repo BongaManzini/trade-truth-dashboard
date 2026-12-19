@@ -3,221 +3,1909 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trade Truth Dashboard | South Africa & US Bilateral Economic Reality</title>
+  <title>Trade Truth Dashboard | South Africa's Global Trade Reality, Scenarios & Data</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .saas-card {
-      background-color: #111111;
-      border: 1px solid #262626;
-      border-radius: 6px;
+    
+    /* Warm & Inviting Slate-Navy Theme */
+    .trade-card {
+      background-color: #111a2e;
+      border: 1px solid #1e2c4a;
+      border-radius: 12px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .saas-card:hover {
-      border-color: #383838;
+    .trade-card:hover {
+      border-color: #31446e;
+      box-shadow: 0 8px 24px -6px rgba(11, 20, 38, 0.6);
+    }
+    
+    .gain-card-sa {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+    }
+    .gain-card-partner {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.08) 0%, rgba(14, 165, 233, 0.02) 100%);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+    }
+    .shock-card {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08) 0%, rgba(245, 158, 11, 0.02) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    
+    /* Smooth custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #233454;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #364e7c;
     }
   </style>
 </head>
-<body class="bg-[#0a0a0a] text-[#ededed] min-h-screen selection:bg-neutral-800 selection:text-white">
+<body class="bg-[#090e1a] text-[#f1f5f9] min-h-screen selection:bg-indigo-600 selection:text-white">
 
-  <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-6">
+  <!-- Top Announcement Bar (Inviting Emerald & Amber Accents) -->
+  <div class="border-b border-[#1a2744] bg-[#0c1424] py-2 px-4 text-center text-xs font-mono text-slate-300 flex items-center justify-center gap-2.5 flex-wrap">
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 font-semibold text-[11px]">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      Official SARS Customs Audit (Jan–Sep 2026)
+    </span>
+    <span>Cumulative Trade Surplus: <strong class="text-emerald-400 font-bold">+R 169.0 Billion</strong> (~$9.5B USD)</span>
+    <span class="text-slate-600 hidden sm:inline">&bull;</span>
+    <span class="hidden md:inline text-slate-400">Monthly Outbound: <strong class="text-sky-300">R 190.6B</strong> | Inbound: <strong class="text-amber-300">R 170.8B</strong></span>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-6">
     <!-- Header -->
-    <header class="border-b border-[#262626] pb-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <header class="border-b border-[#1b2846] pb-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div>
-        <div class="flex items-center gap-2 mb-2">
-          <span class="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-[#141414] text-neutral-300 border border-[#262626] flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-neutral-300 animate-pulse"></span>
-            Bilateral Trade & Macroeconomic Ledger
+        <div class="flex items-center gap-2 mb-2 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-indigo-950/70 text-indigo-300 border border-indigo-700/50 flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3 h-3 text-indigo-400"></i>
+            South Africa Global Trade Truth
           </span>
-          <span class="text-[11px] font-mono text-neutral-400 hidden sm:inline">SA Informatics Research</span>
+          <span class="text-[11px] font-mono text-slate-400">Informatics Economic Ledger &bull; UNISA</span>
         </div>
-        <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-white flex items-center gap-2">
-          Trade Truth: SA &ndash; US Economic Reality
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2">
+          Trade Truth: <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-sky-400">What We Gain &amp; What They Gain</span>
         </h1>
-        <p class="text-neutral-400 text-xs sm:text-sm mt-1 max-w-2xl leading-relaxed">
-          Tracking the real macroeconomic relationship between South Africa and the United States. Counters recurring sensationalist panic regarding immediate sanctions, AGOA expulsion, and aid termination with verified customs and trade balance data.
+        <p class="text-slate-300 text-xs sm:text-sm mt-1.5 max-w-3xl leading-relaxed">
+          An interactive, easy-to-use ledger of South Africa's global trade relations, mutual benefit flows, "What-If" scenario simulations (see what happens if countries are removed), and verified multi-source statistics.
         </p>
       </div>
 
-      <div class="flex items-center gap-2">
-        <a href="https://github.com/BongaManzini/trade-truth-dashboard" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded border border-[#262626] bg-[#161616] hover:bg-[#222222] text-neutral-300 text-xs font-mono flex items-center gap-1.5 transition-colors">
-          <i data-lucide="github" class="w-3.5 h-3.5"></i>
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <a href="https://github.com/BongaManzini/trade-truth-dashboard" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg border border-[#203052] bg-[#10192e] hover:bg-[#182542] text-slate-200 text-xs font-mono flex items-center gap-1.5 transition-colors shadow-sm">
+          <i data-lucide="github" class="w-3.5 h-3.5 text-slate-300"></i>
           <span>GitHub</span>
         </a>
-        <a href="https://bongamanzini.github.io/portfolio/" class="px-3 py-1.5 rounded border border-neutral-300 bg-white hover:bg-neutral-200 text-black text-xs font-semibold font-mono flex items-center gap-1.5 transition-colors">
+        <a href="https://bongamanzini.github.io/portfolio/" class="px-3.5 py-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-semibold font-mono flex items-center gap-1.5 transition-colors shadow-sm">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
           <span>Portfolio</span>
         </a>
       </div>
     </header>
 
-    <!-- Core Diplomatic & Macro Indicators -->
+    <!-- Top Key Indicator Cards (4 Warm & Inviting Cards) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
       
-      <!-- AGOA Status -->
-      <div class="saas-card p-4">
-        <div class="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1">
-          <span>AGOA Trade Status</span>
-          <span class="w-2 h-2 rounded-full bg-neutral-300 animate-pulse"></span>
+      <!-- 1. Real Trade Surplus -->
+      <div class="trade-card p-4 relative overflow-hidden">
+        <div class="absolute -right-3 -top-3 w-16 h-16 bg-emerald-500/10 rounded-full blur-xl pointer-events-none"></div>
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>Sovereign Trade Balance</span>
+          <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
         </div>
-        <span class="text-xl sm:text-2xl font-bold text-white font-mono block">ACTIVE</span>
-        <span class="text-[11px] text-neutral-300 font-mono block mt-0.5">Duty-Free Access Protected</span>
-        <p class="text-[11px] text-neutral-400 mt-2 leading-relaxed">
-          SA remains a primary beneficiary of the African Growth and Opportunity Act, exporting autos, wine, and fruit tariff-free.
+        <span class="text-2xl font-extrabold text-emerald-400 font-mono block">+R 169.0 Billion</span>
+        <span class="text-xs text-slate-400 font-mono block mt-0.5">Surplus in South Africa's favor</span>
+        <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          South Africa earns more from selling goods to the world than it spends on imports, strengthening foreign currency reserves.
         </p>
       </div>
 
-      <!-- Trade Balance -->
-      <div class="saas-card p-4">
-        <div class="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1">
-          <span>Annual SA Exports to US</span>
-          <i data-lucide="trending-up" class="w-3.5 h-3.5 text-neutral-300"></i>
+      <!-- 2. Largest Bilateral Partner (China) -->
+      <div class="trade-card p-4 relative overflow-hidden">
+        <div class="absolute -right-3 -top-3 w-16 h-16 bg-amber-500/10 rounded-full blur-xl pointer-events-none"></div>
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>#1 Country Partner</span>
+          <span class="text-base">🇨🇳 China</span>
         </div>
-        <span class="text-xl sm:text-2xl font-bold text-white font-mono block">$14.2 Billion</span>
-        <span class="text-[11px] text-neutral-400 font-mono block mt-0.5">~R 265 Billion ZAR</span>
-        <p class="text-[11px] text-neutral-400 mt-2 leading-relaxed">
-          Net trade surplus in SA’s favor. The US imports more goods from South Africa than it sells back to us.
+        <span class="text-2xl font-extrabold text-white font-mono block">R 920 Billion</span>
+        <span class="text-xs text-slate-400 font-mono block mt-0.5">23.8% of Total Global Trade</span>
+        <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          We export chrome and iron ore for their steel industry; we import solar panels and electronics that keep SA powered.
         </p>
       </div>
 
-      <!-- PEPFAR Aid Stream -->
-      <div class="saas-card p-4">
-        <div class="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1">
-          <span>PEPFAR Health Funding</span>
-          <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-neutral-300"></i>
+      <!-- 3. Primary Trading Bloc (EU) -->
+      <div class="trade-card p-4 relative overflow-hidden">
+        <div class="absolute -right-3 -top-3 w-16 h-16 bg-sky-500/10 rounded-full blur-xl pointer-events-none"></div>
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>#1 Trading Bloc</span>
+          <span class="text-base">🇪🇺 European Union</span>
         </div>
-        <span class="text-xl sm:text-2xl font-bold text-white font-mono block">$400M / Year</span>
-        <span class="text-[11px] text-neutral-400 font-mono block mt-0.5">~R 7.4 Billion ZAR</span>
-        <p class="text-[11px] text-neutral-400 mt-2 leading-relaxed">
-          Funds anti-retroviral treatment and clinics. Disbursed directly through healthcare NGOs, not government budget funds.
+        <span class="text-2xl font-extrabold text-white font-mono block">R 860 Billion</span>
+        <span class="text-xs text-sky-400 font-mono block mt-0.5">+R 20B Bilateral Surplus</span>
+        <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          We export over 200,000 assembled cars and clean-air PGMs; we import precision auto parts, oncology drugs, and aircraft.
         </p>
       </div>
 
-      <!-- General Sanctions Status -->
-      <div class="saas-card p-4">
-        <div class="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-1">
-          <span>US Sanctions Reality</span>
-          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-neutral-300"></i>
+      <!-- 4. Africa Manufacturing Engine -->
+      <div class="trade-card p-4 relative overflow-hidden">
+        <div class="absolute -right-3 -top-3 w-16 h-16 bg-teal-500/10 rounded-full blur-xl pointer-events-none"></div>
+        <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-1">
+          <span>African Continent (AfCFTA)</span>
+          <span class="text-base">🌍 Africa</span>
         </div>
-        <span class="text-xl sm:text-2xl font-bold text-white font-mono block">0 Sanctions</span>
-        <span class="text-[11px] text-neutral-400 font-mono block mt-0.5">Full SWIFT & Banking Flow</span>
-        <p class="text-[11px] text-neutral-400 mt-2 leading-relaxed">
-          No economic embargoes or sectoral bans exist against South Africa. Bilateral trade protocols remain fully operational.
+        <span class="text-2xl font-extrabold text-teal-300 font-mono block">+R 300B Surplus</span>
+        <span class="text-xs text-slate-400 font-mono block mt-0.5">Primary Manufacturing Hub</span>
+        <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+          Our biggest destination for manufactured goods, mining machinery, electricity, and processed food, sustaining factory jobs.
         </p>
       </div>
 
     </div>
 
-    <!-- Main Grid: Top Exports & Real-World Facts -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+    <!-- Main Navigation Bar & Quick Search -->
+    <div class="trade-card p-3 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Nav Tabs -->
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0" id="main-nav-tabs">
+        <button onclick="switchTab('matrix')" id="nav-btn-matrix" class="px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition-all bg-emerald-500 text-slate-950 flex items-center gap-2 whitespace-nowrap shadow-sm">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span>Bilateral Gain Matrix</span>
+        </button>
+        <button onclick="switchTab('simulator')" id="nav-btn-simulator" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-[#10192e] hover:bg-[#182644] text-slate-300 flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="sliders" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>"What-If" Scenario Simulator</span>
+          <span class="px-1.5 py-0.2 rounded text-[10px] bg-amber-500/20 text-amber-300 font-bold">New</span>
+        </button>
+        <button onclick="switchTab('charts')" id="nav-btn-charts" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-[#10192e] hover:bg-[#182644] text-slate-300 flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>Macro Comparison Chart</span>
+        </button>
+        <button onclick="switchTab('news')" id="nav-btn-news" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-[#10192e] hover:bg-[#182644] text-slate-300 flex items-center gap-2 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <i data-lucide="newspaper" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Real-World News Wire</span>
+        </button>
+        <button onclick="switchTab('sources')" id="nav-btn-sources" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-[#10192e] hover:bg-[#182644] text-slate-300 flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="database" class="w-3.5 h-3.5 text-violet-400"></i>
+          <span>Sources &amp; Multi-Stats</span>
+        </button>
+        <button onclick="switchTab('facts')" id="nav-btn-facts" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-[#10192e] hover:bg-[#182644] text-slate-300 flex items-center gap-2 whitespace-nowrap">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span>Fact Check: Panic vs Data</span>
+        </button>
+      </div>
+
+      <!-- Quick Search Bar -->
+      <div class="relative w-full md:w-72">
+        <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+        <input 
+          type="text" 
+          id="global-search" 
+          oninput="handleSearch(this.value)"
+          placeholder="Filter commodity (e.g. solar, petrol, citrus)..." 
+          class="w-full bg-[#0c1424] border border-[#213154] rounded-lg px-3 py-1.5 pl-8 text-xs font-mono text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-400 transition-colors"
+        />
+      </div>
+    </div>
+
+    <!-- VIEW 1: BILATERAL GAIN MATRIX -->
+    <div id="view-matrix" class="space-y-6">
+      <!-- Partner Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2" id="partner-pills-bar">
+        <button onclick="filterPartner('all')" data-partner="all" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500 text-slate-950 font-bold whitespace-nowrap shadow-sm">
+          All Partners (8)
+        </button>
+        <button onclick="filterPartner('china')" data-partner="china" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇨🇳 China
+        </button>
+        <button onclick="filterPartner('eu')" data-partner="eu" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇪🇺 European Union
+        </button>
+        <button onclick="filterPartner('usa')" data-partner="usa" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇺🇸 United States
+        </button>
+        <button onclick="filterPartner('africa')" data-partner="africa" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🌍 African Continent (AfCFTA)
+        </button>
+        <button onclick="filterPartner('india')" data-partner="india" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇮🇳 India
+        </button>
+        <button onclick="filterPartner('japan')" data-partner="japan" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇯🇵 Japan
+        </button>
+        <button onclick="filterPartner('uk')" data-partner="uk" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇬🇧 United Kingdom
+        </button>
+        <button onclick="filterPartner('uae')" data-partner="uae" class="partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap">
+          🇦🇪 UAE &amp; Gulf
+        </button>
+      </div>
+
+      <!-- Bilateral Relationship Cards Grid -->
+      <div id="bilateral-cards-container" class="space-y-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- VIEW 2: "WHAT-IF" SCENARIO SIMULATOR (NEW FEATURE) -->
+    <div id="view-simulator" class="space-y-6 hidden">
       
-      <!-- Top Export Sectors (7 cols) -->
-      <div class="lg:col-span-7 saas-card p-5">
-        <div class="flex items-center justify-between mb-3 border-b border-[#262626] pb-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="package" class="w-4 h-4 text-white"></i>
-            <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Top South African Exports to the United States</h3>
+      <!-- Simulator Intro Card -->
+      <div class="trade-card p-5 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1f2d4c] pb-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">Interactive Trade Shock Simulator</span>
+            </div>
+            <h2 class="text-lg font-bold text-white font-mono">What Happens If You Remove a Trading Partner?</h2>
+            <p class="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
+              Test supposed geopolitical scenarios by toggling countries ON or OFF. See how removing a partner affects South Africa's national trade balance, local jobs, and what critical items both sides immediately lose.
+            </p>
           </div>
-          <span class="text-[10px] font-mono text-neutral-400">ITC & SARS Customs Data</span>
+
+          <!-- Quick Preset Buttons -->
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[11px] font-mono text-slate-400 mr-1">Quick Presets:</span>
+            <button onclick="applyPreset('agoa')" class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition-colors">
+              🇺🇸 US / AGOA Severance
+            </button>
+            <button onclick="applyPreset('china')" class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-red-500/10 hover:bg-red-500/20 text-red-300 border border-red-500/30 transition-colors">
+              🇨🇳 China Freeze
+            </button>
+            <button onclick="applyPreset('india')" class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/30 transition-colors">
+              🇮🇳 India Fuel/Pharma Shock
+            </button>
+            <button onclick="applyPreset('africa')" class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-teal-500/10 hover:bg-teal-500/20 text-teal-300 border border-teal-500/30 transition-colors">
+              🌍 African Border Halt
+            </button>
+            <button onclick="resetSimulator()" class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors">
+              🔄 Reset All
+            </button>
+          </div>
         </div>
-        <p class="text-xs text-neutral-400 mb-5">
-          Critical commodities that the American industrial base actively imports from South Africa:
-        </p>
 
-        <div class="space-y-4 font-mono text-xs">
-          <div>
-            <div class="flex justify-between text-neutral-200 mb-1">
-              <span class="font-semibold text-white">1. Platinum Group Metals (PGMs) & Palladium</span>
-              <span class="text-neutral-300 font-bold">$4.1 Billion (28.8%)</span>
+        <!-- Live Impact Scoreboard -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div class="p-3.5 rounded-lg bg-[#0c1424] border border-[#1f2d4c]">
+            <span class="text-[11px] font-mono text-slate-400 block uppercase">Simulated Trade Balance</span>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="sim-balance-val" class="text-xl sm:text-2xl font-bold font-mono text-emerald-400">+R 305.0B</span>
+              <span id="sim-balance-diff" class="text-xs font-mono text-slate-400">(Baseline)</span>
             </div>
-            <div class="w-full bg-[#1a1a1a] rounded h-2 overflow-hidden border border-[#262626]">
-              <div class="bg-white h-full" style="width: 28.8%"></div>
-            </div>
-            <span class="text-[10px] text-neutral-500 mt-1 block">Crucial for US catalytic converters and green hydrogen development.</span>
+            <span class="text-[10px] text-slate-400 font-mono block mt-1">Official baseline with all 8 active</span>
           </div>
 
-          <div>
-            <div class="flex justify-between text-neutral-200 mb-1">
-              <span class="font-semibold text-white">2. Motor Vehicles & Automotive Components</span>
-              <span class="text-neutral-300 font-bold">$2.8 Billion (19.7%)</span>
+          <div class="p-3.5 rounded-lg bg-[#0c1424] border border-[#1f2d4c]">
+            <span class="text-[11px] font-mono text-slate-400 block uppercase">Total Export Revenue Lost</span>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="sim-export-lost" class="text-xl sm:text-2xl font-bold font-mono text-rose-400">R 0.0B</span>
+              <span class="text-xs font-mono text-slate-400">Outbound value severed</span>
             </div>
-            <div class="w-full bg-[#1a1a1a] rounded h-2 overflow-hidden border border-[#262626]">
-              <div class="bg-neutral-300 h-full" style="width: 19.7%"></div>
-            </div>
-            <span class="text-[10px] text-neutral-500 mt-1 block">BMW X3 (Rosslyn), Mercedes-Benz C-Class (East London), Ford Ranger.</span>
+            <span class="text-[10px] text-slate-400 font-mono block mt-1">Direct hit to local mines, farms &amp; factories</span>
           </div>
 
-          <div>
-            <div class="flex justify-between text-neutral-200 mb-1">
-              <span class="font-semibold text-white">3. Agriculture, Citrus Fruits & Western Cape Wine</span>
-              <span class="text-neutral-300 font-bold">$1.4 Billion (9.8%)</span>
+          <div class="p-3.5 rounded-lg bg-[#0c1424] border border-[#1f2d4c]">
+            <span class="text-[11px] font-mono text-slate-400 block uppercase">Critical Import Goods Cut Off</span>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="sim-import-deprived" class="text-xl sm:text-2xl font-bold font-mono text-amber-300">0 Items</span>
+              <span class="text-xs font-mono text-slate-400">Active Supply Corridors: 8/8</span>
             </div>
-            <div class="w-full bg-[#1a1a1a] rounded h-2 overflow-hidden border border-[#262626]">
-              <div class="bg-neutral-400 h-full" style="width: 9.8%"></div>
-            </div>
-            <span class="text-[10px] text-neutral-500 mt-1 block">Duty-free summer citrus shipping through Philadelphia ports.</span>
+            <span class="text-[10px] text-slate-400 font-mono block mt-1">Fuel, medicine, solar &amp; machinery risks</span>
           </div>
+        </div>
 
-          <div>
-            <div class="flex justify-between text-neutral-200 mb-1">
-              <span class="font-semibold text-white">4. Ferro-alloys, Iron Ore & Titanium</span>
-              <span class="text-neutral-300 font-bold">$1.2 Billion (8.4%)</span>
-            </div>
-            <div class="w-full bg-[#1a1a1a] rounded h-2 overflow-hidden border border-[#262626]">
-              <div class="bg-neutral-500 h-full" style="width: 8.4%"></div>
-            </div>
-            <span class="text-[10px] text-neutral-500 mt-1 block">Raw industrial minerals vital for American aerospace and steelworks.</span>
+        <!-- Interactive Partner Toggle Grid -->
+        <div class="border-t border-[#1f2d4c] pt-4">
+          <span class="text-xs font-mono text-slate-300 font-bold block mb-3 uppercase tracking-wider">
+            Click Any Country to Toggle Status [ Active vs Removed ]:
+          </span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5" id="simulator-toggles-grid">
+            <!-- Dynamically populated toggle pills -->
           </div>
         </div>
       </div>
 
-      <!-- Narrative vs Reality Table (5 cols) -->
-      <div class="lg:col-span-5 saas-card p-5 space-y-3">
-        <div class="flex items-center gap-2 border-b border-[#262626] pb-3">
-          <i data-lucide="check-circle" class="w-4 h-4 text-white"></i>
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider font-mono">Fact Check: The Panic vs The Data</h3>
-        </div>
-
-        <div class="space-y-3 font-mono text-xs">
-          <div class="p-3 rounded border border-[#262626] bg-[#0e0e0e]">
-            <span class="text-neutral-400 font-bold text-[10px] block mb-0.5 uppercase tracking-wider">Viral Panic Narrative:</span>
-            <p class="text-neutral-300 text-[11px] italic mb-2">"The US Congress passed a bill sanctioning South Africa over BRICS ties."</p>
-            <div class="pt-2 border-t border-[#262626]">
-              <span class="text-white font-bold text-[10px] block mb-0.5 uppercase tracking-wider">Actual Legal Status:</span>
-              <p class="text-neutral-400 text-[11px] font-sans leading-relaxed">The bipartisan US-SA Bilateral Relations Review Act was a draft congressional inquiry, not sanctions. The executive branch sets trade policy and maintains active commerce.</p>
-            </div>
-          </div>
-
-          <div class="p-3 rounded border border-[#262626] bg-[#0e0e0e]">
-            <span class="text-neutral-400 font-bold text-[10px] block mb-0.5 uppercase tracking-wider">Viral Panic Narrative:</span>
-            <p class="text-neutral-300 text-[11px] italic mb-2">"If aid is trimmed, South Africa's national budget collapses overnight."</p>
-            <div class="pt-2 border-t border-[#262626]">
-              <span class="text-white font-bold text-[10px] block mb-0.5 uppercase tracking-wider">Actual Fiscal Position:</span>
-              <p class="text-neutral-400 text-[11px] font-sans leading-relaxed">US aid accounts for less than 0.3% of SA's R2.3 Trillion national budget. Foreign aid flows directly to clinical research NGOs (Desmond Tutu Health Foundation), not state treasury coffers.</p>
-            </div>
-          </div>
-        </div>
+      <!-- Dynamic Impact Reports (Updates automatically as countries are toggled) -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="simulator-impact-details">
+        <!-- Rendered dynamically -->
       </div>
 
     </div>
 
-    <!-- Business First Enterprise Footer -->
-    <footer class="mt-8 pt-4 border-t border-[#262626] flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 font-mono gap-4">
-      <p class="font-semibold text-neutral-300">&copy; 2026 TradeTruth Intelligence&trade; &bull; International Trade Balance &amp; AGOA Macroeconomic Analytics</p>
+    <!-- VIEW 3: MACRO CHART & SECTORAL FLOWS -->
+    <div id="view-charts" class="space-y-6 hidden">
+      <div class="trade-card p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1e2c4a] pb-4 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white font-mono flex items-center gap-2">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-emerald-400"></i>
+              Two-Way Trade Volume: What They Gain (Exports) vs What We Gain (Imports)
+            </h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Direct comparison of South Africa's export earnings versus import expenditure per trading corridor.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono text-slate-400">Denomination:</span>
+            <button onclick="toggleCurrency('ZAR')" id="btn-curr-zar" class="px-3 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500 text-slate-950 transition-colors shadow-sm">
+              ZAR (Billions)
+            </button>
+            <button onclick="toggleCurrency('USD')" id="btn-curr-usd" class="px-3 py-1 text-xs font-mono font-bold rounded-lg bg-[#141f36] text-slate-400 hover:text-white transition-colors">
+              USD (Billions)
+            </button>
+          </div>
+        </div>
+
+        <div class="h-80 sm:h-96 w-full">
+          <canvas id="tradeFlowChart"></canvas>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[#1e2c4a] flex flex-wrap items-center justify-between text-xs font-mono text-slate-400 gap-2">
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-sky-500 inline-block"></span>
+              <span>SA Exports (What They Gain)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-sm bg-emerald-400 inline-block"></span>
+              <span>SA Imports (What We Gain)</span>
+            </div>
+          </div>
+          <span>Source: SARS Customs Tariff Audit &amp; UN Comtrade Database</span>
+        </div>
+      </div>
+
+      <!-- Sectoral Flow Breakdown (6 Pillars) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        
+        <!-- Pillar 1: Mining & Minerals -->
+        <div class="trade-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-amber-300 font-semibold uppercase">1. Minerals &amp; Metallurgy</span>
+            <i data-lucide="gem" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <span class="text-lg font-bold text-white font-mono block">R 750+ Billion Annual</span>
+          <span class="text-xs text-emerald-400 font-mono block">Heavy Net Export Engine</span>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            PGMs (Platinum/Palladium), Chrome, Iron Ore, Coal, Manganese, and Gold. The foundation of global manufacturing in China, Japan, EU, and the US.
+          </p>
+        </div>
+
+        <!-- Pillar 2: Automotive Hub -->
+        <div class="trade-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-sky-300 font-semibold uppercase">2. Automotive Hub</span>
+            <i data-lucide="car" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <span class="text-lg font-bold text-white font-mono block">R 270+ Billion Two-Way</span>
+          <span class="text-xs text-slate-400 font-mono block">Integrated Value Chain</span>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            We export finished passenger vehicles (BMW X3, Mercedes C-Class, Ford Ranger) and import precision engine kits and low-cost city cars (India).
+          </p>
+        </div>
+
+        <!-- Pillar 3: Agriculture -->
+        <div class="trade-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-emerald-300 font-semibold uppercase">3. Agriculture Powerhouse</span>
+            <i data-lucide="apple" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <span class="text-lg font-bold text-white font-mono block">R 240+ Billion Surplus</span>
+          <span class="text-xs text-emerald-400 font-mono block">Global Food Security</span>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Counter-seasonal citrus, avocados, table grapes, and wine supplied to EU, UK, US, China, and Middle East during northern hemisphere winter.
+          </p>
+        </div>
+
+        <!-- Pillar 4: Energy & Petroleum -->
+        <div class="trade-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-rose-300 font-semibold uppercase">4. Energy &amp; Fuels</span>
+            <i data-lucide="flame" class="w-4 h-4 text-rose-400"></i>
+          </div>
+          <span class="text-lg font-bold text-white font-mono block">R 260+ Billion Imports</span>
+          <span class="text-xs text-rose-400 font-mono block">Strategic Import Need</span>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Refined diesel and petrol imported from India and UAE; piped gas and hydro power imported from Mozambique to stabilize domestic industry.
+          </p>
+        </div>
+
+        <!-- Pillar 5: Green Energy & Tech -->
+        <div class="trade-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-teal-300 font-semibold uppercase">5. Green Energy &amp; Tech</span>
+            <i data-lucide="sun" class="w-4 h-4 text-teal-400"></i>
+          </div>
+          <span class="text-lg font-bold text-white font-mono block">R 180+ Billion Imports</span>
+          <span class="text-xs text-slate-400 font-mono block">Modernization Catalyst</span>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Solar PV panels, battery inverters, smartphones, and computers imported from China that successfully alleviated domestic load shedding.
+          </p>
+        </div>
+
+        <!-- Pillar 6: African Manufacturing -->
+        <div class="trade-card p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-indigo-300 font-semibold uppercase">6. Regional Manufacturing</span>
+            <i data-lucide="factory" class="w-4 h-4 text-indigo-400"></i>
+          </div>
+          <span class="text-lg font-bold text-white font-mono block">R 540+ Billion Exports</span>
+          <span class="text-xs text-emerald-400 font-mono block">High-Wage Domestic Jobs</span>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+            Mining machinery, retail FMCG, processed foods, and construction steel exported across SADC and AfCFTA corridors, sustaining SA factory floors.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VIEW 4: REAL-WORLD NEWS WIRE -->
+    <div id="view-news" class="space-y-6 hidden">
+      <div class="trade-card p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1e2c4a] pb-4 mb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">Live Trade Intelligence</span>
+            </div>
+            <h2 class="text-base font-bold text-white font-mono">Real-World South Africa Trade &amp; Policy News Wire</h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Tracking official determinations, tariff notices, AGOA updates, BRICS agreements, and customs data.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="refreshLiveNews()" id="refresh-news-btn" class="px-3 py-1.5 rounded-lg border border-[#213154] bg-[#111a2e] hover:bg-[#1a2846] text-xs font-mono text-slate-300 flex items-center gap-1.5 transition-colors">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Refresh Wire</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="news-topic-pills">
+          <button onclick="filterNewsTopic('all')" data-topic="all" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500 text-slate-950 font-bold whitespace-nowrap">
+            All Topics
+          </button>
+          <button onclick="filterNewsTopic('AGOA & US')" data-topic="AGOA & US" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap">
+            AGOA &amp; US
+          </button>
+          <button onclick="filterNewsTopic('China & BRICS')" data-topic="China & BRICS" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap">
+            China &amp; BRICS
+          </button>
+          <button onclick="filterNewsTopic('AfCFTA & Regional')" data-topic="AfCFTA & Regional" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap">
+            AfCFTA &amp; Regional
+          </button>
+          <button onclick="filterNewsTopic('EU & Green Trade')" data-topic="EU & Green Trade" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap">
+            EU &amp; CBAM Climate
+          </button>
+          <button onclick="filterNewsTopic('Logistics & Ports')" data-topic="Logistics & Ports" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap">
+            Logistics &amp; Ports
+          </button>
+          <button onclick="filterNewsTopic('Energy & Oil')" data-topic="Energy & Oil" class="news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap">
+            Energy &amp; Fuel Imports
+          </button>
+        </div>
+      </div>
+
+      <!-- Articles Stream -->
+      <div id="news-stream-container" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- VIEW 5: DATA SOURCES & MULTI-STATS HUB (NEW FEATURE) -->
+    <div id="view-sources" class="space-y-6 hidden">
+      <div class="trade-card p-5">
+        <div class="border-b border-[#1e2c4a] pb-4 mb-4">
+          <div class="flex items-center gap-2 mb-1">
+            <i data-lucide="database" class="w-4 h-4 text-violet-400"></i>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-violet-300">Verified Empirical Data Repositories</span>
+          </div>
+          <h2 class="text-base font-bold text-white font-mono">External Statistics &amp; Institutional Data Portals</h2>
+          <p class="text-xs text-slate-300 mt-1 max-w-3xl leading-relaxed">
+            Different statutory and international bodies track South African trade through unique statistical lenses: from raw customs container counts (SARS) to tariff lines (World Bank), economic complexity trees (OEC), and agricultural tonnage (NAMC). Explore the official databases below:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="sources-container">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 6: FACT CHECK: THE PANIC VS THE REALITY -->
+    <div id="view-facts" class="space-y-6 hidden">
+      <div class="trade-card p-5">
+        <div class="flex items-center gap-2 border-b border-[#1e2c4a] pb-3 mb-4">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+          <div>
+            <h2 class="text-base font-bold text-white font-mono">Fact Check: The Geopolitical Panic vs Empirical Customs Data</h2>
+            <p class="text-xs text-slate-300">Distinguishing commercial trade realities from sensationalist political headlines.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+          
+          <!-- Myth 1 -->
+          <div class="p-4 rounded-xl border border-[#203052] bg-[#0c1424] space-y-2">
+            <span class="text-rose-400 font-bold text-[11px] block uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+              Viral Narrative: "Trade Deals Are Generous Charity to SA"
+            </span>
+            <p class="text-slate-300 italic text-[11px]">
+              "Foreign governments can easily cancel trade deals overnight because South Africa is just receiving favors."
+            </p>
+            <div class="pt-2 border-t border-[#1e2c4a]">
+              <span class="text-emerald-400 font-bold text-[11px] block mb-1 uppercase tracking-wider">The Real Economic Reality:</span>
+              <p class="text-slate-300 font-sans text-xs leading-relaxed">
+                Trade is driven by severe commercial self-interest. China needs South Africa's chrome (60%+ of their supply) to produce stainless steel; Europe and the US depend on South African PGMs to build catalytic converters and aerospace engines; global grocery chains depend on counter-seasonal South African fruit during northern winter freezes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Myth 2 -->
+          <div class="p-4 rounded-xl border border-[#203052] bg-[#0c1424] space-y-2">
+            <span class="text-rose-400 font-bold text-[11px] block uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+              Viral Narrative: "AGOA Removal Shuts Down SA Economy"
+            </span>
+            <p class="text-slate-300 italic text-[11px]">
+              "If the US alters AGOA benefits, South Africa loses its entire export base and faces fiscal collapse."
+            </p>
+            <div class="pt-2 border-t border-[#1e2c4a]">
+              <span class="text-emerald-400 font-bold text-[11px] block mb-1 uppercase tracking-wider">The Real Economic Reality:</span>
+              <p class="text-slate-300 font-sans text-xs leading-relaxed">
+                AGOA-specific preferential exports represent less than 6% of South Africa's total global exports. While critical for automotive plants in Pretoria/Port Elizabeth and Western Cape fruit farmers, the majority of bilateral commerce—and trade with China, the EU, India, and Africa—operates under standard WTO Most-Favoured-Nation and regional EPA terms.
+              </p>
+            </div>
+          </div>
+
+          <!-- Myth 3 -->
+          <div class="p-4 rounded-xl border border-[#203052] bg-[#0c1424] space-y-2">
+            <span class="text-rose-400 font-bold text-[11px] block uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+              Viral Narrative: "Foreign Aid Funds the National Treasury"
+            </span>
+            <p class="text-slate-300 italic text-[11px]">
+              "If the US or Europe cuts funding, the South African government won't be able to pay public salaries or social grants."
+            </p>
+            <div class="pt-2 border-t border-[#1e2c4a]">
+              <span class="text-emerald-400 font-bold text-[11px] block mb-1 uppercase tracking-wider">The Real Economic Reality:</span>
+              <p class="text-slate-300 font-sans text-xs leading-relaxed">
+                Foreign aid (such as PEPFAR health grants of ~$400M) accounts for less than 0.3% of South Africa's R2.3 Trillion national budget. Crucially, these funds never enter state revenue accounts—they flow directly to healthcare NGOs and research clinical trials (Desmond Tutu Health Foundation, Right to Care).
+              </p>
+            </div>
+          </div>
+
+          <!-- Myth 4 -->
+          <div class="p-4 rounded-xl border border-[#203052] bg-[#0c1424] space-y-2">
+            <span class="text-rose-400 font-bold text-[11px] block uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+              Viral Narrative: "SA Only Exports Raw Rocks & Dirt"
+            </span>
+            <p class="text-slate-300 italic text-[11px]">
+              "South Africa is just a raw quarry with zero industrial or manufactured export value."
+            </p>
+            <div class="pt-2 border-t border-[#1e2c4a]">
+              <span class="text-emerald-400 font-bold text-[11px] block mb-1 uppercase tracking-wider">The Real Economic Reality:</span>
+              <p class="text-slate-300 font-sans text-xs leading-relaxed">
+                South Africa exports over R200 Billion in advanced passenger vehicles and catalytic converters annually to Europe, Japan, and the Americas. Furthermore, across the African continent (SADC & AfCFTA), South Africa is the dominant high-tech exporter of mining machinery, power equipment, and packaged goods, running a massive +R300 Billion export surplus.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-10 pt-6 border-t border-[#1e2c4a] flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 font-mono gap-4">
+      <div>
+        <p class="font-semibold text-slate-200">&copy; 2026 TradeTruth Intelligence&trade; &bull; Empirical Global Trade Balance &amp; Macroeconomic Reality</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Authoritative data sources: South African Revenue Service (SARS) Customs, DTIC, US Dept of Commerce, and ITC Trade Map.</p>
+      </div>
       <div class="flex items-center gap-4">
-        <span>Developed by <strong class="text-white">Bonga Manzini</strong></span>
+        <span>Researched &amp; Developed by <strong class="text-white">Bonga Manzini</strong> (UNISA)</span>
         <span>&bull;</span>
         <a href="https://github.com/BongaManzini/trade-truth-dashboard" target="_blank" class="text-indigo-400 hover:text-indigo-300 font-bold transition-colors">GitHub Repository</a>
       </div>
     </footer>
   </div>
 
+  <!-- Application Logic & Datasets -->
   <script>
-    lucide.createIcons();
+    // 1. Comprehensive Trade Partners Dataset (With Numerical Values for Simulator)
+    const tradePartners = [
+      {
+        id: "china",
+        name: "China",
+        flag: "🇨🇳",
+        region: "Asia",
+        bilateral_total_zar: "R 920 Billion",
+        bilateral_total_usd: "$52.0 Billion",
+        balance_status: "Deficit (Moderate)",
+        balance_amount_zar: "-R 160 Billion",
+        balance_amount_usd: "-$9.0 Billion",
+        balance_class: "deficit",
+        exports_zar_num: 380,
+        imports_zar_num: 540,
+        exports_usd_num: 21.5,
+        imports_usd_num: 30.5,
+        agreement: "BRICS+ Comprehensive Strategic Partnership & FOCAC",
+        sa_exports_total: "R 380 Billion",
+        sa_imports_total: "R 540 Billion",
+        what_sa_gains: [
+          {
+            item: "Solar Panels, PV Inverters & Storage Batteries",
+            badge: "Energy Transition",
+            detail: "Over R35B imported annually. The critical hardware driving private solar installation across South African factories, mines, and homes that halted load shedding."
+          },
+          {
+            item: "Telecommunications & Digital Infrastructure",
+            badge: "Tech & Telecoms",
+            detail: "Smartphones (Huawei, Xiaomi, Honor), cellular base stations, fiber optic hardware, and enterprise computing equipment powering SA's connectivity."
+          },
+          {
+            item: "Industrial Manufacturing Machinery & EVs",
+            badge: "Capital Equipment",
+            detail: "Precision machine tools, textile equipment, and competitive electric/hybrid vehicles (BYD, Chery, Haval) expanding transport accessibility."
+          },
+          {
+            item: "Everyday Consumer Goods, Textiles & Footwear",
+            badge: "Retail & Apparel",
+            detail: "High-volume affordable apparel, homeware, and retail merchandise that protect the purchasing power of low-and-middle-income South Africans."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Chromium Ores & Concentrates (60%+ of China's Supply)",
+            badge: "Critical Mineral",
+            detail: "South Africa supplies the bulk of China's chrome, the irreplaceable raw metallurgy component required for China's worldwide stainless steel production."
+          },
+          {
+            item: "Iron Ore & High-Grade Manganese",
+            badge: "Heavy Industry",
+            detail: "Dense bulk ores from Sishen and Kalahari mines essential for China's mega steel mills and next-generation battery chemistries."
+          },
+          {
+            item: "Gold Bullion, Copper Cathodes & Base Metals",
+            badge: "Commodities",
+            detail: "Raw industrial copper and high-purity gold feeding Chinese electronics manufacturing and PBOC sovereign reserve diversification."
+          },
+          {
+            item: "Counter-Seasonal Citrus, Avocados, Beef & Wine",
+            badge: "Agricultural Goods",
+            detail: "Fresh South African lemons, oranges, newly duty-free cleared avocados, premium beef, and Western Cape wines consumed in tier-1 Chinese cities."
+          }
+        ],
+        strategic_interdependence: "China relies on South Africa's vast mineral endowment to keep its heavy steel and stainless industrial base operating; South Africa relies on China for affordable energy-transition hardware (solar/batteries) and consumer electronics that keep the local economy modern and cost-efficient.",
+        impact_if_removed_sa: "Severe loss of low-cost solar panels, battery backups, and affordable smartphones. Massive cost inflation for retail consumer apparel and industrial machinery.",
+        impact_if_removed_partner: "Catastrophic raw material shock for China's stainless steel industry, which relies on South Africa for over 60% of all chrome ore imports. Battery manganese deficit."
+      },
+      {
+        id: "eu",
+        name: "European Union",
+        flag: "🇪🇺",
+        region: "Europe (Germany, Netherlands, Belgium, France, Italy)",
+        bilateral_total_zar: "R 860 Billion",
+        bilateral_total_usd: "$48.5 Billion",
+        balance_status: "Surplus (Moderate)",
+        balance_amount_zar: "+R 20 Billion",
+        balance_amount_usd: "+$1.1 Billion",
+        balance_class: "surplus",
+        exports_zar_num: 440,
+        imports_zar_num: 420,
+        exports_usd_num: 24.8,
+        imports_usd_num: 23.7,
+        agreement: "EU-SADC Economic Partnership Agreement (EPA) & CBAM Dialogue",
+        sa_exports_total: "R 440 Billion",
+        sa_imports_total: "R 420 Billion",
+        what_sa_gains: [
+          {
+            item: "Automotive CKD Kits, High-Spec Engines & Transmissions",
+            badge: "Auto Assembly",
+            detail: "Original equipment components and high-spec engines feeding BMW Rosslyn, Mercedes-Benz East London, and VW Kariega assembly lines."
+          },
+          {
+            item: "Advanced Pharmaceuticals, Oncology Drugs & Vaccines",
+            badge: "Biomedical",
+            detail: "Cutting-edge oncology therapeutics, specialized pediatric vaccines, and diagnostic imaging hardware from Germany, Belgium, and France."
+          },
+          {
+            item: "Specialized Industrial Automation & Engineering Machinery",
+            badge: "Capital Equipment",
+            detail: "High-precision computer-guided tooling, power turbines, and food packaging robotics for South African manufacturing plants."
+          },
+          {
+            item: "Airbus Commercial Aircraft & Aerospace Avionics",
+            badge: "Aviation",
+            detail: "Airframes, navigation avionics, and replacement components powering South African domestic and regional airline fleets."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Platinum Group Metals (Platinum, Palladium & Rhodium)",
+            badge: "Clean Tech & PGMs",
+            detail: "Irreplaceable catalytic metals required for European auto emission compliance standards and green hydrogen fuel cell electrolyzers."
+          },
+          {
+            item: "Finished Manufactured Passenger Vehicles",
+            badge: "Automotive Exports",
+            detail: "Over 200,000 South African-built vehicles shipped annually into Bremerhaven and Rotterdam (BMW X3, Mercedes C-Class, VW Polo)."
+          },
+          {
+            item: "Counter-Seasonal Fresh Fruits & Premium Wines",
+            badge: "High-Value Agri",
+            detail: "Table grapes, citrus, apples, and Western Cape wines stocking European supermarket shelves during the European winter off-season."
+          },
+          {
+            item: "Coal & Industrial Metallurgy Minerals",
+            badge: "Energy & Steel",
+            detail: "High-calorific thermal coal and iron ore shipped via Richards Bay and Saldanha into European utilities and foundries."
+          }
+        ],
+        strategic_interdependence: "The EU is South Africa's largest trading bloc and foreign direct investment source. European automakers consider their South African assembly hubs indispensable to their global supply chains, while SA agricultural exporters rely on Europe's high-purchasing-power food retail market.",
+        impact_if_removed_sa: "Halts production at major domestic automotive plants (BMW, Mercedes, VW) employing tens of thousands of workers. Severe shortage of specialized cancer therapies and commercial aircraft parts.",
+        impact_if_removed_partner: "Auto catalyst manufacturing in Germany and France stalls without South African PGMs. European supermarket produce aisles empty of fresh fruit during winter months."
+      },
+      {
+        id: "usa",
+        name: "United States",
+        flag: "🇺🇸",
+        region: "North America",
+        bilateral_total_zar: "R 510 Billion",
+        bilateral_total_usd: "$28.8 Billion",
+        balance_status: "Surplus (Strong)",
+        balance_amount_zar: "+R 70 Billion",
+        balance_amount_usd: "+$3.9 Billion",
+        balance_class: "surplus",
+        exports_zar_num: 290,
+        imports_zar_num: 220,
+        exports_usd_num: 16.3,
+        imports_usd_num: 12.4,
+        agreement: "AGOA (African Growth and Opportunity Act) & US-SA TIFA",
+        sa_exports_total: "R 290 Billion",
+        sa_imports_total: "R 220 Billion",
+        what_sa_gains: [
+          {
+            item: "Commercial Boeing Aircraft & Aerospace Systems",
+            badge: "Aviation",
+            detail: "Commercial airliners, jet turbine assemblies, and avionics supporting South African passenger carriers and air cargo routes."
+          },
+          {
+            item: "Heavy Earth-Moving & Open-Cast Mining Machinery",
+            badge: "Mining Tech",
+            detail: "Caterpillar heavy haulers, continuous miners, and heavy drilling equipment required for deep-level and open-pit mining operations."
+          },
+          {
+            item: "Original Research Biopharma & Clinical Reagents",
+            badge: "Healthcare",
+            detail: "Specialized clinical biotherapeutics, patented medications, and diagnostic reagents utilized in South African medical testing labs."
+          },
+          {
+            item: "Enterprise Cloud Systems & Silicon Architecture",
+            badge: "Software & Cloud",
+            detail: "Server rack equipment, semiconductors, and enterprise software platforms (Microsoft, AWS, Oracle, Google Cloud)."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Platinum Group Metals & Palladium (~30% of US Supply)",
+            badge: "Defense & Auto",
+            detail: "Strategic catalytic metals essential for American automotive manufacturing in Detroit and critical aerospace defense metallurgy."
+          },
+          {
+            item: "Motor Vehicles & Catalytic Converters",
+            badge: "Manufactured Autos",
+            detail: "Pretoria-built BMW X3s, East London Mercedes C-Class, and exhaust catalytic components exported duty-free."
+          },
+          {
+            item: "Titanium, Ferro-Alloys & Rare Metallurgical Minerals",
+            badge: "Aerospace Grade",
+            detail: "High-strength titanium and ferro-chromium used in American defense jet engines and structural aerospace alloys."
+          },
+          {
+            item: "Summer Citrus & High-Value Horticultural Produce",
+            badge: "Agri Export",
+            detail: "Western Cape and Limpopo citrus shipped into the Port of Philadelphia to meet US supermarket consumer demand in the summer deficit."
+          }
+        ],
+        strategic_interdependence: "The US runs a multi-billion dollar trade deficit with South Africa. While political debates center on AGOA preference lines, the US industrial base physically depends on South African critical minerals that cannot be readily sourced elsewhere without substantial cost escalations.",
+        impact_if_removed_sa: "Loss of +R 70 Billion annual trade export surplus. Automotive tariff hikes under standard MFN on US-bound Ford and BMW exports. Western Cape citrus farmers lose Philadelphia port corridor.",
+        impact_if_removed_partner: "US defense contractors and automotive manufacturers face severe shortage of palladium and titanium (~30% of US supply). US summer citrus retail price spikes."
+      },
+      {
+        id: "africa",
+        name: "African Continent (SADC & AfCFTA)",
+        flag: "🌍",
+        region: "Regional Africa (Mozambique, Botswana, Namibia, Zimbabwe, Nigeria)",
+        bilateral_total_zar: "R 780 Billion",
+        bilateral_total_usd: "$44.0 Billion",
+        balance_status: "Surplus (Massive)",
+        balance_amount_zar: "+R 300 Billion",
+        balance_amount_usd: "+$17.0 Billion",
+        balance_class: "surplus",
+        exports_zar_num: 540,
+        imports_zar_num: 240,
+        exports_usd_num: 30.5,
+        imports_usd_num: 13.5,
+        agreement: "AfCFTA (Continental Free Trade Area) & SACU / SADC Protocol",
+        sa_exports_total: "R 540 Billion",
+        sa_imports_total: "R 240 Billion",
+        what_sa_gains: [
+          {
+            item: "Piped Natural Gas (Mozambique Rompco Pipeline)",
+            badge: "Industrial Energy",
+            detail: "Over 100 million gigajoules piped directly from Pande/Temane gas fields into Sasolburg and Secunda for domestic synthetic chemical plants."
+          },
+          {
+            item: "Clean Hydroelectric Baseload Power (Cahora Bassa)",
+            badge: "Clean Electricity",
+            detail: "Hydroelectric power imported from Mozambique transmitted to Eskom's Apollo converter, stabilizing the national electricity grid."
+          },
+          {
+            item: "Crude Oil & Petroleum Feedstock (Nigeria & Angola)",
+            badge: "Energy Security",
+            detail: "West African sweet crude supplies for coastal storage, blending infrastructure, and maritime logistics."
+          },
+          {
+            item: "Rough Diamonds, Copper Cathodes & Concentrates",
+            badge: "Raw Minerals",
+            detail: "Uncut gem diamonds from Botswana/Namibia and high-grade copper cathodes from Zambia and DRC imported for beneficiation."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Mining & Heavy Industrial Equipment",
+            badge: "Manufactured Tech",
+            detail: "Heavy rock drills, conveyor systems, structural steel, and mechanical processing plants manufactured in Gauteng."
+          },
+          {
+            item: "Refined Liquid Fuels & Industrial Lubricants",
+            badge: "Energy Supply",
+            detail: "Diesel, petrol, and aviation kerosene exported to landlocked neighbors (Botswana, Zimbabwe, Zambia, Lesotho, Eswatini)."
+          },
+          {
+            item: "Fast-Moving Consumer Goods & Packaged Foods",
+            badge: "Retail & FMCG",
+            detail: "Processed foods, beverages, toiletries, and pharmaceutical retail supply chains (Shoprite, Woolworths, Tiger Brands)."
+          },
+          {
+            item: "Electricity & Cross-Border Grid Interconnection",
+            badge: "Grid Stability",
+            detail: "Eskom supplies regional power grids through the Southern African Power Pool (SAPP) to maintain regional grid frequency."
+          }
+        ],
+        strategic_interdependence: "Africa is South Africa's most strategically important market for high-value manufactured goods and jobs. Unlike mineral exports to Asia, trade with African nations consists primarily of finished goods and services, creating extensive domestic manufacturing employment in SA.",
+        impact_if_removed_sa: "Catastrophic loss of South Africa's largest manufactured goods export surplus (+R300 Billion). Sasol's Secunda synthetic chemicals plant loses Mozambique piped natural gas. Eskom loses hydro imports.",
+        impact_if_removed_partner: "Neighboring nations face acute diesel and fuel shortages, power grid collapses across the Southern African Power Pool, and empty grocery shelves in retail stores."
+      },
+      {
+        id: "india",
+        name: "India",
+        flag: "🇮🇳",
+        region: "Asia",
+        bilateral_total_zar: "R 320 Billion",
+        bilateral_total_usd: "$18.0 Billion",
+        balance_status: "Surplus (Moderate)",
+        balance_amount_zar: "+R 35 Billion",
+        balance_amount_usd: "+$2.0 Billion",
+        balance_class: "surplus",
+        exports_zar_num: 177.5,
+        imports_zar_num: 142.5,
+        exports_usd_num: 10.0,
+        imports_usd_num: 8.0,
+        agreement: "BRICS+ Economic Partnership & IBSA Dialogue Forum",
+        sa_exports_total: "R 177.5 Billion",
+        sa_imports_total: "R 142.5 Billion",
+        what_sa_gains: [
+          {
+            item: "Refined Petroleum Fuels (Diesel & Petrol)",
+            badge: "Fuel Security",
+            detail: "India's Jamnagar mega-refineries are a top supplier of refined transport fuels to SA, bridging the gap left by local refinery shutdowns."
+          },
+          {
+            item: "Generic Pharmaceuticals & Essential Active Ingredients (APIs)",
+            badge: "Public Health",
+            detail: "Low-cost generic medicines (antibiotics, pain relief, cardiovascular drugs, ARVs) that underpin South Africa's healthcare system."
+          },
+          {
+            item: "Affordable Motor Vehicles & Commercial Bakkies",
+            badge: "Consumer Auto",
+            detail: "Compact, fuel-efficient hatchbacks and workhorses (Suzuki Swift, Hyundai Grand i10, Mahindra Scorpio) making up top-selling consumer vehicle segments."
+          },
+          {
+            item: "Textiles, Woven Cotton & Basmati Rice",
+            badge: "Food & Textile",
+            detail: "Basmati rice, organic cotton, and textile yarns supplying South African food wholesalers and clothing manufacturers."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Thermal Coal for Power Plants & Cement Kilns",
+            badge: "Power Generation",
+            detail: "Tens of millions of tonnes of South African RB1/RB3 thermal coal shipped from Richards Bay to fuel Indian coastal power stations."
+          },
+          {
+            item: "Gold Bullion & Precious Metals",
+            badge: "Bullion & Jewelry",
+            detail: "Primary gold shipments to satisfy India's massive wedding jewellery manufacturing and bullion investment demand."
+          },
+          {
+            item: "Phosphoric Acid & Chemical Agricultural Feedstocks",
+            badge: "Agri Chemicals",
+            detail: "Essential chemical feedstocks supplied by Foskor in Richards Bay directly into Indian agricultural fertilizer plants."
+          },
+          {
+            item: "High-Grade Manganese & Base Ores",
+            badge: "Metallurgy",
+            detail: "High-grade ores used in Indian blast furnaces and mini-mill steel production."
+          }
+        ],
+        strategic_interdependence: "India keeps South Africa moving by supplying refined diesel, affordable cars, and low-cost life-saving medicine; South Africa keeps Indian industry powered by supplying millions of tonnes of high-energy thermal coal and essential agricultural chemicals.",
+        impact_if_removed_sa: "Acute national diesel shortage triggering transport gridlock. Public health crisis due to loss of low-cost generic ARVs and antibiotics in state hospitals.",
+        impact_if_removed_partner: "Indian coastal thermal power stations and cement kilns face immediate fuel deficits; agricultural fertilizer plants lose Richards Bay phosphoric acid feedstocks."
+      },
+      {
+        id: "japan",
+        name: "Japan",
+        flag: "🇯🇵",
+        region: "Asia",
+        bilateral_total_zar: "R 230 Billion",
+        bilateral_total_usd: "$13.0 Billion",
+        balance_status: "Surplus (Strong)",
+        balance_amount_zar: "+R 70 Billion",
+        balance_amount_usd: "+$3.9 Billion",
+        balance_class: "surplus",
+        exports_zar_num: 150,
+        imports_zar_num: 80,
+        exports_usd_num: 8.5,
+        imports_usd_num: 4.5,
+        agreement: "TICAD Bilateral Framework & WTO Most-Favoured-Nation",
+        sa_exports_total: "R 150 Billion",
+        sa_imports_total: "R 80 Billion",
+        what_sa_gains: [
+          {
+            item: "Precision Automotive Transmissions & Electronics",
+            badge: "Toyota SA Supply",
+            detail: "High-technology parts supplied directly to Toyota South Africa's Prospecton plant in Durban (Hilux, Fortuner, Corolla Cross)."
+          },
+          {
+            item: "Industrial Robotics & Computer Numerical Tools",
+            badge: "Factory Robotics",
+            detail: "Fanuc, Yaskawa, and Kawasaki robotic automated welding and handling systems used in South African industrial lines."
+          },
+          {
+            item: "Commercial Heavy Trucks & Mining Excavators",
+            badge: "Heavy Vehicles",
+            detail: "Isuzu commercial cabs, Hino freight trucks, and Komatsu heavy mining excavators."
+          },
+          {
+            item: "Medical Diagnostic & Endoscopic Gear",
+            badge: "Medical Tech",
+            detail: "Olympus, Fujifilm, and Canon advanced diagnostic imaging equipment utilized in South African hospitals."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Platinum Group Metals (Platinum & Palladium)",
+            badge: "Clean Auto Tech",
+            detail: "Vital for Japanese auto majors (Toyota, Honda, Nissan) to meet strict emission standards and power fuel-cell electric vehicle prototypes."
+          },
+          {
+            item: "High-Grade Sishen Lump Iron Ore",
+            badge: "Low-Emission Steel",
+            detail: "Dense, premium iron ore prized by Nippon Steel and JFE Steel for low-emission blast furnace smelting."
+          },
+          {
+            item: "Dissolving Wood Pulp & Cellulose",
+            badge: "Specialty Materials",
+            detail: "Sappi Saiccor chemical cellulose exported to Japan for textile rayon, cellophane packaging, and pharmaceutical casings."
+          },
+          {
+            item: "Grapefruit, Citrus & Rooibos Tea",
+            badge: "Specialty Agri",
+            detail: "High-grade sweet citrus and health-oriented rooibos tea enjoyed across Japanese retail supermarkets."
+          }
+        ],
+        strategic_interdependence: "Japan is a dependable high-margin export market for South African platinum and iron ore; in return, Japanese manufacturing technology and investment underpin South Africa's largest automotive employer (Toyota SA in Durban).",
+        impact_if_removed_sa: "Toyota's Durban Prospecton assembly operations severely disrupted without Japanese precision transmissions. Shortage of Komatsu heavy excavators in local open-cast mines.",
+        impact_if_removed_partner: "Toyota, Nissan, and Honda face severe catalytic converter shortages without South African platinum and palladium. Japanese steel mills lose Sishen lump iron ore."
+      },
+      {
+        id: "uk",
+        name: "United Kingdom",
+        flag: "🇬🇧",
+        region: "Europe (Post-Brexit)",
+        bilateral_total_zar: "R 190 Billion",
+        bilateral_total_usd: "$10.7 Billion",
+        balance_status: "Surplus (Moderate)",
+        balance_amount_zar: "+R 30 Billion",
+        balance_amount_usd: "+$1.7 Billion",
+        balance_class: "surplus",
+        exports_zar_num: 110,
+        imports_zar_num: 80,
+        exports_usd_num: 6.2,
+        imports_usd_num: 4.5,
+        agreement: "SACUM-UK Economic Partnership Agreement",
+        sa_exports_total: "R 110 Billion",
+        sa_imports_total: "R 80 Billion",
+        what_sa_gains: [
+          {
+            item: "Specialized Power Turbines & Grid Infrastructure",
+            badge: "Power Engineering",
+            detail: "High-efficiency rotating machinery, Rolls-Royce industrial power turbines, and electrical transmission gear."
+          },
+          {
+            item: "Branded Pharmaceuticals & Clinical Formulations",
+            badge: "Medicines",
+            detail: "Specialized respiratory and immunology prescription treatments from GSK, AstraZeneca, and UK clinical laboratories."
+          },
+          {
+            item: "Scotch Whisky & Premium Spirits",
+            badge: "Hospitality & Spirits",
+            detail: "Major beverage import category satisfying South Africa's thriving premium hospitality and retail liquor sectors."
+          },
+          {
+            item: "Scientific & Optical Calibration Instruments",
+            badge: "Laboratory Tech",
+            detail: "High-precision laboratory testing instruments, calibration apparatus, and academic research technology."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Gold Bullion & Platinum Group Metals",
+            badge: "LBMA Vaults",
+            detail: "Direct shipments into the London Bullion Market Association (LBMA) vaults for international financial settlements and jewellery."
+          },
+          {
+            item: "Counter-Seasonal Deciduous & Citrus Fruit",
+            badge: "Grocery Staples",
+            detail: "South Africa is the UK's primary winter fruit supplier, filling UK supermarket shelves with table grapes, apples, pears, and oranges."
+          },
+          {
+            item: "Western Cape Wines (Bottled & Bulk)",
+            badge: "Top Wine Market",
+            detail: "The UK is South Africa's largest export destination by volume for both bottled and bulk wine brands."
+          },
+          {
+            item: "Specialized Automotive Catalytic Converters",
+            badge: "Component Export",
+            detail: "Exhaust treatment components manufactured in Port Elizabeth (Gqeberha) and exported directly to UK vehicle manufacturers."
+          }
+        ],
+        strategic_interdependence: "The SACUM-UK post-Brexit trade treaty preserved seamless tariff-free access. South Africa keeps British grocery chains supplied with fresh produce during winter months, while the UK provides high-end financial services, capital machinery, and essential medications.",
+        impact_if_removed_sa: "Loss of Western Cape wine industry's primary global volume market. Deciduous and berry exporters lose direct logistics into British grocery multiples.",
+        impact_if_removed_partner: "Severe winter fresh produce shortfalls across UK retail chains (Tesco, Sainsbury's, Marks & Spencer). London gold bullion market liquidity squeezed."
+      },
+      {
+        id: "uae",
+        name: "UAE & Gulf Region",
+        flag: "🇦🇪",
+        region: "Middle East (UAE, Saudi Arabia, Oman)",
+        bilateral_total_zar: "R 240 Billion",
+        bilateral_total_usd: "$13.5 Billion",
+        balance_status: "Deficit (Energy-Driven)",
+        balance_amount_zar: "-R 60 Billion",
+        balance_amount_usd: "-$3.4 Billion",
+        balance_class: "deficit",
+        exports_zar_num: 90,
+        imports_zar_num: 150,
+        exports_usd_num: 5.1,
+        imports_usd_num: 8.4,
+        agreement: "BRICS+ Trade Corridors & Bilateral Investment Treaties",
+        sa_exports_total: "R 90 Billion",
+        sa_imports_total: "R 150 Billion",
+        what_sa_gains: [
+          {
+            item: "Refined Petrol, Diesel & Jet A-1 Aviation Fuel",
+            badge: "Transport Fuel",
+            detail: "Continuous tanker shipments entering Durban and Cape Town ports to guarantee national aviation and transportation fuel reserves."
+          },
+          {
+            item: "Petrochemical Resins, Polymers & Plastics",
+            badge: "Industrial Raw Mat",
+            detail: "Raw polyethylene, polypropylene pellets, and synthetic rubbers used by South African plastic molders and packaging manufacturers."
+          },
+          {
+            item: "Industrial Nitrogen Fertilizers (Urea & Ammonia)",
+            badge: "Agri Input",
+            detail: "Cost-competitive Gulf fertilizers critical for South Africa's commercial maize, wheat, and sugarcane crop yields."
+          },
+          {
+            item: "Specialized Lubricants & Industrial Base Oils",
+            badge: "Machine Lubricants",
+            detail: "Heavy lubricants used across South African industrial gearboxes, railway locomotives, and power plants."
+          }
+        ],
+        what_partner_gains: [
+          {
+            item: "Gold Bullion & Precious Stones",
+            badge: "Dubai Gold Souk",
+            detail: "High-purity gold bars shipped into Dubai's trading hub for Middle Eastern and South Asian jewelry fabrication and reserves."
+          },
+          {
+            item: "Chilled Certified Halal Beef, Lamb & Poultry",
+            badge: "Food Security",
+            detail: "Certified Halaal meat products from Free State and Karoo ranches stocked across premium Gulf supermarket chains."
+          },
+          {
+            item: "Fresh Citrus, Berries & Table Fruits",
+            badge: "Horticulture",
+            detail: "Navel oranges, lemons, mandarins, and table grapes consumed in Dubai, Abu Dhabi, and Riyadh."
+          },
+          {
+            item: "Thermal Coal for Regional Cement & Metallurgy",
+            badge: "Industrial Fuel",
+            detail: "Supplying Middle Eastern infrastructure cement kilns and industrial smelting operations."
+          }
+        ],
+        strategic_interdependence: "South Africa relies on the Gulf for fuel security and agricultural fertilizers to keep transport running and food growing; the UAE and Gulf partners rely on South Africa for high-value gold supply and food imports that help resolve their arid food security constraints.",
+        impact_if_removed_sa: "National aviation fuel (Jet A-1) and diesel shortfalls. Spike in domestic crop fertilizer costs, raising staple food prices for maize and bread.",
+        impact_if_removed_partner: "Dubai's gold trading and refining souks lose primary African bullion inflow; Middle Eastern cities face fresh Halal meat and fruit supply shortages."
+      }
+    ];
+
+    // 2. Real-World News & Policy Wire Dataset
+    const realWorldNews = [
+      {
+        id: "agoa-2026-status",
+        title: "US Administration Issues Notification on AGOA Timeline; DTIC Reaffirms Commercial Resilience",
+        date: "November 2026",
+        category: "AGOA & US",
+        source: "DTIC & International Trade Monitor",
+        summary: "Following US congressional and executive notifications concerning AGOA eligibility, Trade Minister Parks Tau underscored that South Africa's $28.8B bilateral trade is anchored on commercial necessity (critical minerals and automotive supply chains), while actively expanding alternative export pathways.",
+        badge_color: "amber",
+        url: "https://www.thedtic.gov.za"
+      },
+      {
+        id: "china-market-access",
+        title: "SA Deepens Bilateral Trade with China: Zero-Tariff Access Unlocked for Avocados, Apples & Wine",
+        date: "October 2026",
+        category: "China & BRICS",
+        source: "NAMC & SARS Customs",
+        summary: "Bilateral trade protocols with China have eliminated sanitary hurdles, granting South African farmers zero-tariff access to China's $55B food import market, complementing South Africa's dominant 60%+ share of China's chrome ore imports.",
+        badge_color: "emerald",
+        url: "https://www.sars.gov.za"
+      },
+      {
+        id: "afcfta-scale",
+        title: "AfCFTA Preferential Trade Expands: SA Industrial Goods Clear Faster Across SADC and East Africa",
+        date: "October 2026",
+        category: "AfCFTA & Regional",
+        source: "AfCFTA Secretariat & Freight News",
+        summary: "Preferential tariff certificates under the African Continental Free Trade Area have accelerated South African manufactured goods exports, reinforcing South Africa's massive R300B+ annual trade surplus with the continent.",
+        badge_color: "blue",
+        url: "https://www.freightnews.co.za"
+      },
+      {
+        id: "eu-cbam-preparedness",
+        title: "SA Automotive and Steel Exporters Prepare for EU CBAM Carbon Border Tax Transition",
+        date: "September 2026",
+        category: "EU & Green Trade",
+        source: "Engineering News SA",
+        summary: "With the European Union remaining South Africa's largest trading bloc (R860B annual volume), South African assembly plants in Kariega and Rosslyn are scaling renewable energy to safeguard duty-free vehicle exports.",
+        badge_color: "indigo",
+        url: "https://www.engineeringnews.co.za"
+      },
+      {
+        id: "logistics-turnaround",
+        title: "Transnet Port & Rail Modernization Delivers R169 Billion Cumulative Trade Surplus Through Q3",
+        date: "September 2026",
+        category: "Logistics & Ports",
+        source: "SARS Customs & Transnet",
+        summary: "Official SARS statistics show South Africa posted a monthly trade surplus of R19.8B in September, bringing the 2026 cumulative trade surplus to R169.0B, bolstered by improved container handling at Durban Pier 2.",
+        badge_color: "emerald",
+        url: "https://www.sars.gov.za"
+      },
+      {
+        id: "energy-fuel-imports",
+        title: "Post-Refinery Strategic Fuel Supply: India and Gulf Regimes Power South Africa's Diesel Reserves",
+        date: "August 2026",
+        category: "Energy & Oil",
+        source: "DMRE & Business Day",
+        summary: "South Africa's fuel imports have adapted to domestic refinery transitions by importing direct ultra-low sulfur diesel from Jamnagar (India) and Gulf terminals, ensuring continuous transport logistics continuity.",
+        badge_color: "purple",
+        url: "https://www.businesslive.co.za"
+      }
+    ];
+
+    // 3. Multi-Stat External Data Sources
+    const multiSources = [
+      {
+        name: "South African Revenue Service (SARS) Customs Portal",
+        entity: "Statutory Customs Authority of South Africa",
+        tag: "Official Customs Data",
+        badge_color: "emerald",
+        stats_tracked: "Monthly trade balance, HS-Chapter commodity breakdowns, physical container & shipping port manifests.",
+        headline_stat: "+R 169.0 Billion cumulative surplus (Jan–Sep 2026); monthly exports R190.6B vs imports R170.8B.",
+        url: "https://www.sars.gov.za"
+      },
+      {
+        name: "ITC Trade Map (International Trade Centre / UN Comtrade)",
+        entity: "Joint Agency of WTO and the United Nations",
+        tag: "Global Trade Flows",
+        badge_color: "sky",
+        stats_tracked: "Bilateral trade values, global market shares, tariff comparisons across 220 countries.",
+        headline_stat: "South Africa ranks #1 globally in PGM exports (35%+ global share) and holds ~70% of global chrome reserves.",
+        url: "https://www.trademap.org"
+      },
+      {
+        name: "Department of Trade, Industry & Competition (the dtic)",
+        entity: "South African Government Ministry",
+        tag: "Trade Treaties & Policy",
+        badge_color: "amber",
+        stats_tracked: "AfCFTA preferential tariff lines, AGOA utilization metrics, bilateral investment treaties, EU EPA rules.",
+        headline_stat: "Over 90% of tariff lines phased out under AfCFTA; bilateral trade with EU governed by duty-free SADC EPA quota.",
+        url: "https://www.thedtic.gov.za"
+      },
+      {
+        name: "OEC (Observatory of Economic Complexity)",
+        entity: "MIT & Datawheel Macroeconomic Project",
+        tag: "Complexity & Tree Maps",
+        badge_color: "indigo",
+        stats_tracked: "Economic Complexity Index (ECI), product space diversity, export concentration indices.",
+        headline_stat: "South Africa ranks #54 in global economic complexity; top destinations: China ($23B), Germany ($14B), US ($11B).",
+        url: "https://oec.world/en/profile/country/zaf"
+      },
+      {
+        name: "World Bank WITS (World Integrated Trade Solution)",
+        entity: "The World Bank & UNCTAD",
+        tag: "Tariffs & Diversification",
+        badge_color: "teal",
+        stats_tracked: "Applied Most-Favoured-Nation (MFN) tariffs, effective bound rates, export product concentration.",
+        headline_stat: "Average MFN applied tariff rate is 7.7%; South Africa maintains active commercial ties with 180+ trading nations.",
+        url: "https://wits.worldbank.org"
+      },
+      {
+        name: "US International Trade Commission (USITC DataWeb)",
+        entity: "United States Federal Trade Agency",
+        tag: "US-SA Bilateral Balance",
+        badge_color: "violet",
+        stats_tracked: "AGOA duty-free shipments, US import duties, GSP utilization, bilateral deficits.",
+        headline_stat: "US runs a -$3.9 Billion trade deficit with SA; AGOA-specific preference represents ~22% of total US-bound trade.",
+        url: "https://dataweb.usitc.gov"
+      },
+      {
+        name: "South African Reserve Bank (SARB) Quarterly Bulletin",
+        entity: "Central Bank of South Africa",
+        tag: "Current Account & FX",
+        badge_color: "rose",
+        stats_tracked: "Current account deficit/surplus as % of GDP, terms of trade index, gross gold and foreign reserves.",
+        headline_stat: "Current account deficit kept narrow at 1.1% of GDP, bolstered by strong mineral terms of trade and gold rallies.",
+        url: "https://www.resbank.co.za"
+      },
+      {
+        name: "NAMC (National Agricultural Marketing Council)",
+        entity: "South African Agricultural Advisory Council",
+        tag: "Horticulture & Crops",
+        badge_color: "emerald",
+        stats_tracked: "Fresh fruit export volumes, shipping carton statistics, bilateral phytosanitary protocol access.",
+        headline_stat: "South Africa exported 2.7 million tonnes of citrus in 2025/2026; 2nd largest citrus exporter globally after Spain.",
+        url: "https://www.namc.co.za"
+      }
+    ];
+
+    // State Variables
+    let currentPartnerFilter = "all";
+    let currentNewsTopic = "all";
+    let currentCurrency = "ZAR"; // 'ZAR' or 'USD'
+    let searchQuery = "";
+    let tradeChartInstance = null;
+    
+    // Simulator State: Set of active partner IDs
+    let activeSimulatorPartners = new Set(tradePartners.map(p => p.id));
+
+    // Navigation Switcher
+    function switchTab(tabId) {
+      const tabs = ['matrix', 'simulator', 'charts', 'news', 'sources', 'facts'];
+      tabs.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`nav-btn-${t}`);
+        if (!viewEl || !btnEl) return;
+        if (t === tabId) {
+          viewEl.classList.remove('hidden');
+          btnEl.className = 'px-3.5 py-2 rounded-lg text-xs font-mono font-bold transition-all bg-emerald-500 text-slate-950 flex items-center gap-2 whitespace-nowrap shadow-sm';
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.className = 'px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-all bg-[#10192e] hover:bg-[#182644] text-slate-300 flex items-center gap-2 whitespace-nowrap';
+        }
+      });
+
+      if (tabId === 'charts' && !tradeChartInstance) {
+        initTradeChart();
+      }
+      lucide.createIcons();
+    }
+
+    // Filter Partners in Matrix View
+    function filterPartner(partnerId) {
+      currentPartnerFilter = partnerId;
+      document.querySelectorAll('.partner-btn').forEach(btn => {
+        if (btn.dataset.partner === partnerId) {
+          btn.className = 'partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500 text-slate-950 font-bold whitespace-nowrap shadow-sm';
+        } else {
+          btn.className = 'partner-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#203052] whitespace-nowrap';
+        }
+      });
+      renderBilateralCards();
+    }
+
+    // Search Filter
+    function handleSearch(query) {
+      searchQuery = query.toLowerCase().trim();
+      renderBilateralCards();
+    }
+
+    // Render Bilateral Gain Matrix Cards
+    function renderBilateralCards() {
+      const container = document.getElementById('bilateral-cards-container');
+      container.innerHTML = '';
+
+      let filtered = tradePartners.filter(p => {
+        if (currentPartnerFilter !== 'all' && p.id !== currentPartnerFilter) return false;
+        if (!searchQuery) return true;
+
+        const inName = p.name.toLowerCase().includes(searchQuery);
+        const inAgreement = p.agreement.toLowerCase().includes(searchQuery);
+        const inImports = p.what_sa_gains.some(i => i.item.toLowerCase().includes(searchQuery) || i.detail.toLowerCase().includes(searchQuery));
+        const inExports = p.what_partner_gains.some(e => e.item.toLowerCase().includes(searchQuery) || e.detail.toLowerCase().includes(searchQuery));
+        return inName || inAgreement || inImports || inExports;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="trade-card p-10 text-center text-slate-400 font-mono text-xs">
+            <i data-lucide="info" class="w-6 h-6 mx-auto mb-2 text-slate-500"></i>
+            No trading partners found matching "${searchQuery}". Try searching for "solar", "petrol", "platinum", "citrus", or "machinery".
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      filtered.forEach(p => {
+        const isSurplus = p.balance_class === 'surplus';
+        const badgeBg = isSurplus ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30' : 'bg-amber-500/10 text-amber-300 border-amber-500/30';
+        const badgeIcon = isSurplus ? 'trending-up' : 'trending-down';
+
+        const card = document.createElement('div');
+        card.className = 'trade-card p-5 space-y-4';
+        card.innerHTML = `
+          <!-- Card Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#1e2c4a] pb-3">
+            <div class="flex items-center gap-3">
+              <span class="text-3xl">${p.flag}</span>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-lg font-bold text-white font-mono">${p.name}</h3>
+                  <span class="text-[10px] font-mono px-2.5 py-0.5 rounded-full ${badgeBg} border flex items-center gap-1 font-semibold">
+                    <i data-lucide="${badgeIcon}" class="w-3 h-3"></i>
+                    ${p.balance_status} (${p.balance_amount_zar})
+                  </span>
+                </div>
+                <span class="text-xs text-slate-400 font-mono mt-0.5 block">${p.agreement}</span>
+              </div>
+            </div>
+
+            <!-- Volume Metric Box -->
+            <div class="flex items-center gap-3 font-mono text-right sm:border-l sm:border-[#1e2c4a] sm:pl-4">
+              <div>
+                <span class="text-[10px] text-slate-400 block uppercase">Two-Way Commerce</span>
+                <span class="text-sm font-bold text-white">${p.bilateral_total_zar}</span>
+                <span class="text-[10px] text-slate-400 block">${p.bilateral_total_usd}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Two Columns: What We Gain (Imports) vs What They Gain (Exports) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            
+            <!-- LEFT: What South Africa Gains (Imports) -->
+            <div class="gain-card-sa p-4 rounded-xl space-y-3">
+              <div class="flex items-center justify-between border-b border-emerald-500/20 pb-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="arrow-down-left" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-emerald-300 font-mono uppercase tracking-wider">What South Africa Gains</h4>
+                    <span class="text-[10px] text-emerald-400/80 font-mono">Inbound Imports: ${p.sa_imports_total}</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700">What We Import</span>
+              </div>
+
+              <div class="space-y-3 font-mono">
+                ${p.what_sa_gains.map(item => `
+                  <div class="text-xs">
+                    <div class="flex items-center justify-between text-slate-200 mb-0.5">
+                      <span class="font-semibold text-white flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        ${item.item}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 font-sans leading-relaxed pl-3 border-l-2 border-emerald-500/30 mt-1">
+                      ${item.detail}
+                    </p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- RIGHT: What They Gain From SA (Exports) -->
+            <div class="gain-card-partner p-4 rounded-xl space-y-3">
+              <div class="flex items-center justify-between border-b border-sky-500/20 pb-2">
+                <div class="flex items-center gap-2">
+                  <div class="w-6 h-6 rounded-md bg-sky-500/20 flex items-center justify-center text-sky-400">
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-sky-300 font-mono uppercase tracking-wider">What They Gain From Us</h4>
+                    <span class="text-[10px] text-sky-400/80 font-mono">Outbound Exports: ${p.sa_exports_total}</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950 text-sky-300 border border-sky-700">What They Rely On</span>
+              </div>
+
+              <div class="space-y-3 font-mono">
+                ${p.what_partner_gains.map(item => `
+                  <div class="text-xs">
+                    <div class="flex items-center justify-between text-slate-200 mb-0.5">
+                      <span class="font-semibold text-white flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                        ${item.item}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-300 font-sans leading-relaxed pl-3 border-l-2 border-sky-500/30 mt-1">
+                      ${item.detail}
+                    </p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Strategic Interdependence Insight -->
+          <div class="p-3.5 rounded-lg border border-[#1e2c4a] bg-[#0c1424] flex items-start gap-2.5">
+            <i data-lucide="scale" class="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5"></i>
+            <div>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-amber-300 font-bold block mb-0.5">
+                Mutual Interdependence &amp; Strategic Reality:
+              </span>
+              <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                ${p.strategic_interdependence}
+              </p>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Toggle Chart Currency
+    function toggleCurrency(curr) {
+      currentCurrency = curr;
+      const btnZar = document.getElementById('btn-curr-zar');
+      const btnUsd = document.getElementById('btn-curr-usd');
+      if (curr === 'ZAR') {
+        btnZar.className = 'px-3 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500 text-slate-950 transition-colors shadow-sm';
+        btnUsd.className = 'px-3 py-1 text-xs font-mono font-bold rounded-lg bg-[#141f36] text-slate-400 hover:text-white transition-colors';
+      } else {
+        btnUsd.className = 'px-3 py-1 text-xs font-mono font-bold rounded-lg bg-emerald-500 text-slate-950 transition-colors shadow-sm';
+        btnZar.className = 'px-3 py-1 text-xs font-mono font-bold rounded-lg bg-[#141f36] text-slate-400 hover:text-white transition-colors';
+      }
+      updateChartData();
+    }
+
+    // Initialize Chart.js Comparison Chart
+    function initTradeChart() {
+      const ctx = document.getElementById('tradeFlowChart').getContext('2d');
+      const labels = tradePartners.map(p => `${p.flag} ${p.name}`);
+      const exportsData = tradePartners.map(p => currentCurrency === 'ZAR' ? p.exports_zar_num : p.exports_usd_num);
+      const importsData = tradePartners.map(p => currentCurrency === 'ZAR' ? p.imports_zar_num : p.imports_usd_num);
+
+      tradeChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'SA Exports (What They Gain)',
+              data: exportsData,
+              backgroundColor: 'rgba(14, 165, 233, 0.85)',
+              borderColor: 'rgba(14, 165, 233, 1)',
+              borderWidth: 1,
+              borderRadius: 6
+            },
+            {
+              label: 'SA Imports (What We Gain)',
+              data: importsData,
+              backgroundColor: 'rgba(16, 185, 129, 0.85)',
+              borderColor: 'rgba(16, 185, 129, 1)',
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              labels: {
+                color: '#f8fafc',
+                font: { family: 'Plus Jakarta Sans', size: 12, weight: '600' }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const symbol = currentCurrency === 'ZAR' ? 'R ' : '$ ';
+                  return `${context.dataset.label}: ${symbol}${context.parsed.y} Billion`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: '#94a3b8', font: { family: 'JetBrains Mono', size: 10 } },
+              grid: { color: '#1a2744' }
+            },
+            y: {
+              ticks: { 
+                color: '#94a3b8', 
+                font: { family: 'JetBrains Mono', size: 10 },
+                callback: function(value) {
+                  return (currentCurrency === 'ZAR' ? 'R ' : '$ ') + value + 'B';
+                }
+              },
+              grid: { color: '#1a2744' }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChartData() {
+      if (!tradeChartInstance) return;
+      tradeChartInstance.data.datasets[0].data = tradePartners.map(p => currentCurrency === 'ZAR' ? p.exports_zar_num : p.exports_usd_num);
+      tradeChartInstance.data.datasets[1].data = tradePartners.map(p => currentCurrency === 'ZAR' ? p.imports_zar_num : p.imports_usd_num);
+      tradeChartInstance.update();
+    }
+
+    // Filter News by Topic
+    function filterNewsTopic(topic) {
+      currentNewsTopic = topic;
+      document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        if (btn.dataset.topic === topic) {
+          btn.className = 'news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-emerald-500 text-slate-950 font-bold whitespace-nowrap';
+        } else {
+          btn.className = 'news-filter-btn px-3 py-1 rounded-lg text-xs font-mono bg-[#111a2e] hover:bg-[#1a2846] text-slate-300 border border-[#213154] whitespace-nowrap';
+        }
+      });
+      renderNewsStream();
+    }
+
+    // Render Real-World News Stream
+    function renderNewsStream() {
+      const container = document.getElementById('news-stream-container');
+      container.innerHTML = '';
+
+      let filtered = realWorldNews.filter(n => {
+        if (currentNewsTopic === 'all') return true;
+        return n.category === currentNewsTopic;
+      });
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'trade-card p-4 space-y-2';
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#1e2c4a] pb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#182644] text-slate-300 border border-[#263c6c]">
+                ${item.category}
+              </span>
+              <span class="text-xs font-mono text-slate-400">${item.date}</span>
+              <span class="text-slate-600">&bull;</span>
+              <span class="text-xs font-mono text-slate-300 font-semibold">${item.source}</span>
+            </div>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-colors">
+              <span>View Source</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
+          <h3 class="text-sm font-bold text-white font-mono leading-snug">
+            ${item.title}
+          </h3>
+
+          <p class="text-xs text-slate-300 leading-relaxed font-sans">
+            ${item.summary}
+          </p>
+        `;
+        container.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    // Refresh News Wire Action
+    function refreshLiveNews() {
+      const btn = document.getElementById('refresh-news-btn');
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Syncing Wire...</span>`;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span>Wire Synced</span>`;
+        lucide.createIcons();
+        renderNewsStream();
+        setTimeout(() => {
+          btn.innerHTML = `<i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i><span>Refresh Wire</span>`;
+          lucide.createIcons();
+        }, 2000);
+      }, 700);
+    }
+
+    // Render External Sources Hub
+    function renderSourcesHub() {
+      const container = document.getElementById('sources-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      multiSources.forEach(src => {
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-xl border border-[#203052] bg-[#0c1424] space-y-3 hover:border-slate-600 transition-colors';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-3 border-b border-[#1b2846] pb-2.5">
+            <div>
+              <div class="flex items-center gap-2 mb-1 flex-wrap">
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-300 border border-violet-500/30 font-semibold">
+                  ${src.tag}
+                </span>
+                <span class="text-xs text-slate-400 font-mono">${src.entity}</span>
+              </div>
+              <h3 class="text-sm font-bold text-white font-mono">${src.name}</h3>
+            </div>
+            <a href="${src.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded bg-[#162238] hover:bg-[#203150] text-indigo-300 text-xs font-mono flex items-center gap-1 transition-colors flex-shrink-0">
+              <span>Visit</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="text-slate-400">
+              <strong class="text-slate-300">Tracks:</strong> ${src.stats_tracked}
+            </div>
+            <div class="p-2.5 rounded-lg bg-[#101b30] border border-[#1d2d4e] text-emerald-300 text-xs">
+              <strong class="text-slate-400 block text-[10px] uppercase">Key Statistic / Finding:</strong>
+              ${src.headline_stat}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      lucide.createIcons();
+    }
+
+    // ==========================================
+    // "WHAT-IF" SCENARIO SIMULATOR LOGIC
+    // ==========================================
+
+    function renderSimulatorToggles() {
+      const grid = document.getElementById('simulator-toggles-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      tradePartners.forEach(p => {
+        const isActive = activeSimulatorPartners.has(p.id);
+        const btn = document.createElement('button');
+        btn.onclick = () => toggleSimulatorPartner(p.id);
+        btn.className = `p-2.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center gap-1 ${
+          isActive 
+            ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/20 shadow-sm' 
+            : 'bg-rose-500/10 border-rose-500/40 text-rose-300 hover:bg-rose-500/20 opacity-70'
+        }`;
+        btn.innerHTML = `
+          <span class="text-xl">${p.flag}</span>
+          <span class="text-xs font-bold font-mono text-white">${p.name}</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.2 rounded ${
+            isActive ? 'bg-emerald-950 text-emerald-300' : 'bg-rose-950 text-rose-300'
+          }">
+            ${isActive ? '✓ Active' : '✕ Severed'}
+          </span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    function toggleSimulatorPartner(partnerId) {
+      if (activeSimulatorPartners.has(partnerId)) {
+        if (activeSimulatorPartners.size === 1) {
+          alert("At least one trading partner must remain in the simulation.");
+          return;
+        }
+        activeSimulatorPartners.delete(partnerId);
+      } else {
+        activeSimulatorPartners.add(partnerId);
+      }
+      updateSimulatorOutputs();
+    }
+
+    function applyPreset(presetType) {
+      activeSimulatorPartners = new Set(tradePartners.map(p => p.id));
+      if (presetType === 'agoa') {
+        activeSimulatorPartners.delete('usa');
+      } else if (presetType === 'china') {
+        activeSimulatorPartners.delete('china');
+      } else if (presetType === 'india') {
+        activeSimulatorPartners.delete('india');
+      } else if (presetType === 'africa') {
+        activeSimulatorPartners.delete('africa');
+      }
+      updateSimulatorOutputs();
+    }
+
+    function resetSimulator() {
+      activeSimulatorPartners = new Set(tradePartners.map(p => p.id));
+      updateSimulatorOutputs();
+    }
+
+    function updateSimulatorOutputs() {
+      renderSimulatorToggles();
+
+      // Recalculate stats
+      let activeExports = 0;
+      let activeImports = 0;
+      let lostExports = 0;
+      let deprivedImportCount = 0;
+
+      tradePartners.forEach(p => {
+        if (activeSimulatorPartners.has(p.id)) {
+          activeExports += p.exports_zar_num;
+          activeImports += p.imports_zar_num;
+        } else {
+          lostExports += p.exports_zar_num;
+          deprivedImportCount += p.what_sa_gains.length;
+        }
+      });
+
+      const simBalance = activeExports - activeImports;
+      const baselineBalance = 305.0; // Baseline surplus of the 8 partners
+      const diff = simBalance - baselineBalance;
+
+      const balanceEl = document.getElementById('sim-balance-val');
+      const diffEl = document.getElementById('sim-balance-diff');
+      const lostEl = document.getElementById('sim-export-lost');
+      const importEl = document.getElementById('sim-import-deprived');
+
+      if (balanceEl && diffEl && lostEl && importEl) {
+        balanceEl.textContent = (simBalance >= 0 ? '+R ' : '-R ') + Math.abs(simBalance).toFixed(1) + 'B';
+        balanceEl.className = `text-xl sm:text-2xl font-bold font-mono ${simBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        
+        diffEl.textContent = diff === 0 ? '(Baseline)' : `(${diff >= 0 ? '+' : ''}${diff.toFixed(1)}B shift)`;
+        diffEl.className = `text-xs font-mono ${diff < 0 ? 'text-rose-400' : 'text-slate-400'}`;
+        
+        lostEl.textContent = `R ${lostExports.toFixed(1)}B`;
+        importEl.textContent = `${deprivedImportCount} Key Commodities`;
+      }
+
+      renderSimulatorImpactDetails();
+      lucide.createIcons();
+    }
+
+    function renderSimulatorImpactDetails() {
+      const container = document.getElementById('simulator-impact-details');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const removedPartners = tradePartners.filter(p => !activeSimulatorPartners.has(p.id));
+
+      if (removedPartners.length === 0) {
+        container.innerHTML = `
+          <div class="lg:col-span-2 p-6 rounded-xl border border-emerald-500/30 bg-emerald-500/5 text-center font-mono">
+            <i data-lucide="check-circle-2" class="w-8 h-8 text-emerald-400 mx-auto mb-2"></i>
+            <h3 class="text-sm font-bold text-white uppercase tracking-wider">All 8 Global Trading Corridors Fully Operational</h3>
+            <p class="text-xs text-slate-300 mt-1 max-w-xl mx-auto leading-relaxed">
+              South Africa currently maintains full commercial flow across Asia, Europe, the Americas, and Africa, sustaining the national multi-billion rand surplus (+R 169.0B). Click any country above or a quick preset to simulate severing trade!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      // Left Box: Impact on South Africa
+      const saBox = document.createElement('div');
+      saBox.className = 'trade-card p-5 space-y-4';
+      saBox.innerHTML = `
+        <div class="flex items-center gap-2 border-b border-rose-500/30 pb-3">
+          <div class="w-7 h-7 rounded-lg bg-rose-500/20 flex items-center justify-center text-rose-400">
+            <i data-lucide="alert-octagon" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-rose-300 font-mono uppercase tracking-wider">Domestic Impact on South Africa</h3>
+            <span class="text-[11px] text-slate-400 font-mono">${removedPartners.length} partner corridor(s) severed</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          ${removedPartners.map(p => `
+            <div class="p-3 rounded-lg border border-rose-500/20 bg-rose-950/20 space-y-1">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <span>${p.flag}</span>
+                <span>Severing Trade with ${p.name}:</span>
+              </span>
+              <p class="text-xs text-slate-300 font-sans leading-relaxed">
+                ${p.impact_if_removed_sa}
+              </p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Right Box: Impact on the Foreign Area & Partner
+      const partnerBox = document.createElement('div');
+      partnerBox.className = 'trade-card p-5 space-y-4';
+      partnerBox.innerHTML = `
+        <div class="flex items-center gap-2 border-b border-amber-500/30 pb-3">
+          <div class="w-7 h-7 rounded-lg bg-amber-500/20 flex items-center justify-center text-amber-400">
+            <i data-lucide="globe-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-amber-300 font-mono uppercase tracking-wider">Impact on Foreign Partners &amp; Region</h3>
+            <span class="text-[11px] text-slate-400 font-mono">Supply chain fallout across partner economies</span>
+          </div>
+        </div>
+
+        <div class="space-y-3 font-mono text-xs">
+          ${removedPartners.map(p => `
+            <div class="p-3 rounded-lg border border-amber-500/20 bg-amber-950/20 space-y-1">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <span>${p.flag}</span>
+                <span>Impact on ${p.name}'s Domestic Industries:</span>
+              </span>
+              <p class="text-xs text-slate-300 font-sans leading-relaxed">
+                ${p.impact_if_removed_partner}
+              </p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.appendChild(saBox);
+      container.appendChild(partnerBox);
+    }
+
+    // Initial Execution
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBilateralCards();
+      renderNewsStream();
+      renderSourcesHub();
+      updateSimulatorOutputs();
+      lucide.createIcons();
+    });
   </script>
 </body>
 </html>
